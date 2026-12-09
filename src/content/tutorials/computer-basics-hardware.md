@@ -2,7 +2,7 @@
 title: "计算机在做什么：从硬件到二进制"
 description: "从 CPU、内存、硬盘讲起，说清楚数据怎么存、程序是什么、软件怎么分层，附三个能当场动手的小项目。"
 publishDate: "2026-12-09"
-tags: ["计算机基础", "硬件", "入门"]
+tags: ["均衡入门"]
 author: "光明与尘埃"
 draft: false
 pinned: false
