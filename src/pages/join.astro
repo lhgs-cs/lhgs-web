@@ -21,18 +21,20 @@ import Footer from '../components/Footer.astro';
       <div class="join-icon">✦</div>
       <h2 class="join-title">加入联合公社</h2>
       <p class="join-desc">在这里，与志同道合的伙伴一起成长、创造、发光。</p>
-      <!-- 功能尚未开放，因此不使用 <form>，也不存在误提交的问题 -->
-      <div class="join-form">
-        <div class="form-row">
-          <input type="text" class="form-input" placeholder="你的身份 / 称呼" aria-label="你的身份或称呼" disabled />
-          <input type="text" class="form-input" placeholder="意向分社（如硬算社、朗诵社等）" aria-label="意向分社" disabled />
-        </div>
-        <textarea class="form-textarea" placeholder="简单介绍一下自己吧…" aria-label="自我介绍" rows="3" disabled></textarea>
-        <button type="button" class="join-submit-btn" disabled>
-          暂未开放
-        </button>
-        <p class="join-notice">提交表单功能正在开发中，敬请期待</p>
-      </div>
+      <p class="join-text">
+        入社申请经由意向分社通过后，你将成为分社社员，再由公社通过后成为正式公社社员。
+      </p>
+      <p class="join-text">
+        提交申请后，我们将尽快通过留下的联系方式进行反馈。
+      </p>
+      <a
+        class="join-submit-btn"
+        href="https://www.wjx.top/vm/mG4K3Hw.aspx"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        提交入社申请
+      </a>
     </div>
   </main>
 
@@ -148,73 +150,37 @@ import Footer from '../components/Footer.astro';
             z-index: 1;
         }
 
-        /* 加入表单 */
-        .join-form {
-            max-width: 420px;
-            margin: 0 auto;
+
+        /* 说明文字 */
+        .join-text {
+            font-size: 0.92rem;
+            line-height: 1.8;
+            opacity: 0.88;
+            max-width: 480px;
+            margin: 0 auto 0.6rem;
             position: relative;
             z-index: 1;
-        }
-        .form-row {
-            display: flex;
-            gap: 0.8rem;
-            margin-bottom: 0.8rem;
-        }
-        .form-input, .form-textarea {
-            width: 100%;
-            padding: 0.65rem 1rem;
-            border-radius: var(--radius-sm);
-            border: 1.5px solid rgba(255,255,255,0.25);
-            background: rgba(255,255,255,0.12);
-            color: white;
-            font-size: 0.9rem;
-            font-family: inherit;
-            outline: none;
-            backdrop-filter: blur(4px);
-            transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
-        }
-        .form-input::placeholder, .form-textarea::placeholder {
-            color: rgba(255,255,255,0.5);
-        }
-        .form-input:focus, .form-textarea:focus {
-            border-color: rgba(255, 254, 251, 0.75);
-            background: rgba(255,255,255,0.18);
-        }
-        .form-input:disabled, .form-textarea:disabled {
-            cursor: not-allowed;
-            opacity: 0.6;
-        }
-        .form-textarea {
-            resize: none;
-            margin-bottom: 1rem;
         }
 
-        /* 提交按钮（暂未开放） */
+        /* 提交按钮 */
         .join-submit-btn {
             display: inline-block;
-            background: rgba(255,255,255,0.25);
-            color: rgba(0,0,0,0.45);
+            margin-top: 1.2rem;
+            background: var(--card-bg);
+            color: var(--primary-dark);
             font-weight: 700;
             font-size: 0.95rem;
-            padding: 0.7rem 2rem;
+            padding: 0.8rem 2.2rem;
             border-radius: var(--radius-sm);
-            border: none;
-            cursor: not-allowed;
+            text-decoration: none;
             position: relative;
             z-index: 1;
-            backdrop-filter: blur(4px);
+            transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
         }
         .join-submit-btn:hover {
-            transform: none;
-            box-shadow: none;
-        }
-        .join-notice {
-            margin-top: 0.8rem;
-            font-size: 0.8rem;
-            opacity: 0.6;
-            letter-spacing: 0.5px;
-            position: relative;
-            z-index: 1;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.25);
+            text-decoration: none;
         }
 
         /* ===== 响应式 ===== */
@@ -232,10 +198,6 @@ import Footer from '../components/Footer.astro';
             .page-header p {
                 font-size: 0.88rem;
             }
-            .form-row {
-                flex-direction: column;
-                gap: 0.6rem;
-            }
             .join-card {
                 padding: 2rem 1.2rem;
                 border-radius: var(--radius-lg);
@@ -248,13 +210,6 @@ import Footer from '../components/Footer.astro';
             }
             .join-icon {
                 font-size: 1.6rem;
-            }
-            .join-form {
-                max-width: 100%;
-            }
-            .form-input, .form-textarea {
-                padding: 0.7rem 0.9rem;
-                font-size: 16px;
             }
             .join-submit-btn {
                 padding: 0.75rem 1.8rem;
@@ -297,9 +252,6 @@ import Footer from '../components/Footer.astro';
             .join-desc {
                 font-size: 0.82rem;
                 margin-bottom: 1.2rem;
-            }
-            .join-notice {
-                font-size: 0.75rem;
             }
         }
 
