@@ -1,10 +1,20 @@
 // 社员数据（唯一数据源）
 // 由原 js/members-data.js 迁移而来，字段与顺序保持一致。
 
+/** 成员在分社内的角色 */
+export type MemberRole = '社长' | '副社长' | '社员';
+
 export interface MemberSubgroup {
   id: string;
-  role: string;
+  role: MemberRole;
 }
+
+/** 排序优先级：社长 → 副社长 → 社员 */
+const ROLE_ORDER: Record<MemberRole, number> = {
+  社长: 0,
+  副社长: 1,
+  社员: 2,
+};
 
 export interface Member {
   name: string;
@@ -95,13 +105,13 @@ export const members: Member[] = [
 ];
 
 /** 取某位成员在指定分社中的角色，没有则返回空字符串 */
-export function roleOf(member: Member, subgroupId: string): string {
+export function roleOf(member: Member, subgroupId: string): MemberRole | '' {
   return member.subgroups.find((s) => s.id === subgroupId)?.role ?? '';
 }
 
-/** 取某分社的成员，社长排在最前 */
+/** 取某分社的成员，按 社长 → 副社长 → 社员 排序 */
 export function membersOf(subgroupId: string): Member[] {
   return members
     .filter((m) => roleOf(m, subgroupId) !== '')
-    .sort((a, b) => (roleOf(b, subgroupId) === '社长' ? 1 : 0) - (roleOf(a, subgroupId) === '社长' ? 1 : 0));
+    .sort((a, b) => (ROLE_ORDER[roleOf(a, subgroupId) as MemberRole] ?? 99) - (ROLE_ORDER[roleOf(b, subgroupId) as MemberRole] ?? 99));
 }
