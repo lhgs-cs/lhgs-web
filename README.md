@@ -8,7 +8,7 @@
 联合公社是由各学生社团组成的学生团体组织，旨在联合各分社，形成合力，共同进步。  
 本网站用于展示公社简介、社训、组成分社、社员风采等信息，并为各分社独立页面提供入口，社员也可以在其上放置自己的个人主页。
 
-站内的学习资源、社内教程与代码仓库统一收录在「计科资源中心」（`/content/cs/`）。
+站内的学习资源、社内教程与内容文档统一收录在「资源中心」（`/content/`），目前设有计科社（`/content/cs/`）与 Minecraft社（`/content/mc/`）两个板块。管理后台入口在 `/admin/`。
 
 ## 技术栈
 
@@ -35,38 +35,42 @@ pnpm preview     # 预览构建结果
 ├── package.json / pnpm-lock.yaml  依赖与锁文件
 ├── public/                        原样输出的静态资源
 │   ├── favicon.png
-│   ├── images/                    社徽与社员头像
+│   ├── images/                    社徽、社员头像；images/mc/hero.webp 是 MC 资源中心的背景图
 │   ├── js/                        原生脚本（粒子背景、全站公共脚本）
+│   ├── announcement/announcement.md  首页公告内容（Markdown）
 │   ├── about/about.html           /about/about.html 的跳转页（兼容旧链接）
 │   └── join.html                  /join.html 的跳转页（兼容旧链接）
 ├── src/
 │   ├── layouts/Base.astro         统一 <head>：meta / OG / canonical / favicon
-│   ├── components/                导航栏、页脚、侧边装饰、分社卡片、社员卡片
+│   ├── components/                导航栏、页脚、侧边装饰、分社卡片、社员卡片、图标
 │   ├── styles/global.css          全局设计令牌与基础样式
 │   ├── data/
 │   │   ├── members.ts             社员数据（唯一数据源）
-│   │   ├── resources.ts           推荐学习资源
 │   │   └── repos.ts               GitHub 仓库列表
 │   ├── content/
-│   │   ├── config.ts              教程集合的字段校验规则
-│   │   └── tutorials/*.md         社内教程正文
+│   │   ├── config.ts              内容集合的字段校验规则（tutorials / resources / mcDocs）
+│   │   ├── tutorials/*.md         计科社：社内自创内容
+│   │   ├── resources/*.md         计科社：推荐学习资源
+│   │   └── mc-docs/*.md           Minecraft社：内容文档（目前为空）
 │   └── pages/                     路由
 │       ├── index.astro            首页
 │       ├── join.astro             加入我们
 │       ├── 404.astro              404
 │       ├── about/index.astro      关于我们
 │       ├── members/index.astro    全部社员
-│       ├── subgroups/{cs,langsong,yingsuan}/index.astro
+│       ├── admin/index.astro      管理后台入口（内容后台 / MC管理面版）
+│       ├── subgroups/{cs,langsong,yingsuan,mc}/index.astro  各分社页
 │       └── content/
-│           ├── index.astro                 内容板块索引
-│           └── cs/
-│               ├── index.astro             计科资源中心（三板块聚合）
-│               ├── resources/index.astro   全部学习资源
-│               ├── tutorials/index.astro   全部社内内容（标签筛选）
-│               ├── tutorials/[slug].astro  单篇教程（由 Markdown 生成）
-│               └── repos/index.astro       全部仓库
-├── announcement/
-│   └── announcement.md            首页公告内容（Markdown）
+│           ├── index.astro                 资源中心索引
+│           ├── cs/                         计科社
+│           │   ├── index.astro             三板块聚合
+│           │   ├── resources/index.astro   全部学习资源
+│           │   ├── tutorials/index.astro   全部社内内容（标签筛选）
+│           │   ├── tutorials/[slug].astro  单篇教程（由 Markdown 生成）
+│           │   └── repos/index.astro       全部仓库
+│           └── mc/                         Minecraft社
+│               ├── index.astro             站点指引 + 内容文档
+│               └── docs/                    内容文档列表与详情
 └── docs/superpowers/              设计规格与实施计划（不部署到线上）
 ```
 
@@ -76,13 +80,16 @@ pnpm preview     # 预览构建结果
 | --- | --- |
 | 新增 / 修改社员 | 只改 `src/data/members.ts`。首页预览、全部社员页、各分社页都会自动更新 |
 | **新增一篇教程** | 在 `src/content/tutorials/` 下新建 `.md`（见下方格式） |
-| 新增学习资源 | 在 `src/data/resources.ts` 的数组里追加一个对象 |
+| 新增学习资源 | 在 `src/content/resources/` 下新建 `.md`（字段见下） |
+| 新增 Minecraft社 内容文档 | 在 `src/content/mc-docs/` 下新建 `.md`（字段与 tutorials 相同） |
 | 新增 GitHub 仓库 | 在 `src/data/repos.ts` 的数组里追加一个对象 |
-| 更新首页公告 | 改 `announcement/announcement.md`。内容一变，之前点过「关闭」的访客会重新看到 |
+| 更新首页公告 | 改 `public/announcement/announcement.md`。内容一变，之前点过「关闭」的访客会重新看到 |
 | 更新分社简介 | 首页卡片在 `src/pages/index.astro`，分社详情在 `src/pages/subgroups/<分社>/index.astro` |
+| 更新 MC 资源中心站点指引 | `src/pages/content/mc/index.astro` 里的 `guides` 数组 |
 | 更换社员头像 | 放入 `public/images/members/`，保持正方形，建议边长不超过 400px、体积不超过 30 KB |
 | 调整粒子效果 | 只改 `public/js/particles.js` |
-| 新增一个分社 | 新建 `src/pages/subgroups/<id>/index.astro`，并在 `src/data/members.ts` 中使用相同的 `<id>` |
+| 新增管理后台入口 | 在 `src/pages/admin/index.astro` 的 `backends` 数组里追加一项 |
+| 新增一个分社 | 新建 `src/pages/subgroups/<id>/index.astro`，并在 `src/data/members.ts` 中使用相同的 `<id>`（目前有 `cs` / `langsong` / `yingsuan` / `mc`） |
 
 ### 新增一篇教程
 
@@ -101,7 +108,7 @@ draft: false
 ```
 
 3. 正文用 Markdown 写，**代码块会自动高亮**（构建时由 Shiki 处理，不增加访客负担）
-4. 提交后自动出现在教程列表页、标签筛选和计科资源中心
+4. 提交后自动出现在教程列表页、标签筛选和资源中心（计科社）
 
 字段校验是强制的：写错字段名或类型，`pnpm build` 会直接报错并指出哪一篇。
 

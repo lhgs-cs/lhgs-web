@@ -4,18 +4,24 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import Icon from '../../components/Icon.astro';
 
-// 内容板块索引：当前只有计科资源中心，未来加其他分社时在这里追加即可
+// 内容板块索引：未来加其他分社时在这里追加即可
 const sections = [
   {
-    title: '计科资源中心',
+    title: '计科社',
     desc: '计科社整理的资源、教程与代码仓库',
     href: '/content/cs/',
     icon: 'terminal' as const,
   },
+  {
+    title: 'Minecraft社',
+    desc: '站点指引与内容文档',
+    href: '/content/mc/',
+    icon: 'creeper' as const,
+  },
 ];
 ---
 <Base
-  title="内容 | 联合公社"
+  title="资源中心 | 联合公社"
   description="公社社员产出的内容，包括学习资源、作品展示等。"
   canonical="https://lianhegongshe.cn/content/"
 >
@@ -23,14 +29,14 @@ const sections = [
 
   <main class="container">
     <div class="page-header">
-      <h1>内容</h1>
+      <h1>资源中心</h1>
       <p>公社社员产出的内容，包括学习资源、作品展示等</p>
     </div>
 
     <div class="card-grid">
       {sections.map((s) => (
         <div class="card">
-          <div class="card-icon"><Icon name={s.icon} size={40} strokeWidth={1.75} /></div>
+          <div class={`card-icon card-icon-${s.icon}`}><Icon name={s.icon} size={40} strokeWidth={1.75} /></div>
           <div class="card-name">{s.title}</div>
           <div class="card-desc">{s.desc}</div>
           <a class="card-btn" href={s.href}><span>进入 →</span></a>
@@ -136,6 +142,10 @@ const sections = [
       transition: transform 0.45s var(--ease);
   }
   .card:hover .card-icon { transform: scale(1.05); }
+  .card-icon-creeper {
+      color: var(--accent-green);
+      background: rgba(63, 125, 78, .12);
+  }
   .card-name {
       font-size: 1.15rem;
       font-weight: 700;

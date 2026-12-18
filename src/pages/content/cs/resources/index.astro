@@ -14,7 +14,7 @@ const items = (await getCollection('resources', ({ data }) => !data.draft))
 const tags = [...new Set(items.flatMap((r) => r.data.tags))].sort();
 ---
 <Base
-  title="推荐学习资源 | 计科资源中心"
+  title="推荐学习资源 | 计科社"
   description="社员写下的学习资源推荐：为什么值得看、适合谁、怎么用。"
   canonical="https://lianhegongshe.cn/content/cs/resources/"
 >

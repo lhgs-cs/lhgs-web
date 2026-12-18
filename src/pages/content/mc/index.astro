@@ -1,0 +1,328 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+// 站点指引：标题 / 简介 / 前往链接
+const guides = [
+  {
+    title: 'Minecraft 官网',
+    desc: '官方资讯、版本信息与游戏购买入口。',
+    href: 'https://www.minecraft.net/zh-hans',
+  },
+  {
+    title: 'PCL 下载',
+    desc: '龙腾猫跃的爱发电个人主页，获取 PCL 启动器。',
+    href: 'https://afdian.com/a/LTCat',
+  },
+  {
+    title: 'Fabric 服务端',
+    desc: '轻量服务端核心的下载与安装指引。',
+    href: 'https://fabricmc.net/use/server/',
+  },
+  {
+    title: 'Forge 服务端',
+    desc: '模组服务端核心文件下载地址。',
+    href: 'https://files.minecraftforge.net/net/minecraftforge/forge/',
+  },
+  {
+    title: 'MCSM 服务器面板',
+    desc: 'MCSManager 官网，开源的游戏服务器管理面板。',
+    href: 'https://www.mcsmanager.com/',
+  },
+  {
+    title: '投影工坊',
+    desc: '投影与建筑蓝图的分享社区。',
+    href: 'https://mcimg.com/',
+  },
+  {
+    title: 'Seedmap',
+    desc: '查看世界种子的生物群系与结构分布。',
+    href: 'https://www.chunkbase.com/apps/seed-map',
+  },
+];
+
+// 内容文档：与计科社的教程文档同一套内容集合方式
+const docs = (await getCollection('mcDocs', ({ data }) => !data.draft))
+  .sort((a, b) => {
+    if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
+    return b.data.publishDate.valueOf() - a.data.publishDate.valueOf();
+  });
+
+const PREVIEW = 4;
+const previewDocs = docs.slice(0, PREVIEW);
+---
+<Base
+  title="Minecraft社 | 资源中心"
+  description="Minecraft社的站点指引与内容文档：官网、PCL、Fabric/Forge 服务端、MCSM 面板、投影工坊与 Seedmap。"
+  canonical="https://lianhegongshe.cn/content/mc/"
+  loadParticles={false}
+>
+  <Nav mode="back" backHref="/content/" backLabel="返回资源中心" active="content" />
+
+  <header class="mc-hero">
+    <div class="mc-hero-inner">
+      <p class="mc-hero-kicker">资源中心</p>
+      <h1>Minecraft社</h1>
+      <p class="mc-hero-sub">站点指引 · 内容文档</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="guide-section">
+      <h2 class="section-title">站点指引</h2>
+      <p class="section-lead">常用站点、下载与工具，点击「前往」直达。</p>
+      <div class="guide-grid">
+        {guides.map((g) => (
+          <div class="guide-card">
+            <h3>{g.title}</h3>
+            <p>{g.desc}</p>
+            <a class="guide-go" href={g.href} target="_blank" rel="noopener noreferrer">前往 →</a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="content-block">
+      <div class="block-head">
+        <h2 class="block-title">内容文档</h2>
+        <a class="block-all" href="/content/mc/docs/">全部 →</a>
+      </div>
+      {previewDocs.length ? (
+        <ul class="item-list">
+          {previewDocs.map((d) => (
+            <li class="item">
+              {d.data.pinned && <span class="pin-badge">置顶</span>}
+              <a class="item-title" href={`/content/mc/docs/${d.id}/`}>{d.data.title}</a>
+              <span class="item-desc">{d.data.description}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty-tip">暂无内容文档。</p>
+      )}
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  /* 顶部背景图 + 底部渐隐到页面底色 */
+  .mc-hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 440px;
+      padding: 3rem 1.5rem 6rem;
+      text-align: center;
+      background: #12202c url('/images/mc/hero.webp') center 42% / cover no-repeat;
+      overflow: hidden;
+  }
+  .mc-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg,
+          rgba(9, 22, 34, .42) 0%,
+          rgba(9, 22, 34, .22) 38%,
+          rgba(245, 243, 238, 0) 68%,
+          var(--bg) 96%);
+  }
+  .mc-hero-inner { position: relative; z-index: 1; max-width: 700px; }
+  .mc-hero-kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.32em;
+      color: rgba(255, 255, 255, 0.82);
+  }
+  .mc-hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.4rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.1em;
+      margin: 0.5rem 0 0.4rem;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+  }
+  .mc-hero-sub {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.88);
+      letter-spacing: 0.08em;
+  }
+
+  /* 站点指引 */
+  .guide-section { margin: 0.5rem 0 1rem; }
+  .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+  }
+  .section-title::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--accent-green), #2f5f3c);
+  }
+  .section-lead {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+  }
+  .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.1rem;
+  }
+  .guide-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease),
+                  border-color 0.3s var(--ease);
+  }
+  .guide-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(63, 125, 78, 0.45);
+  }
+  .guide-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+  }
+  .guide-card p {
+      flex: 1;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 0.3rem 0 0.85rem;
+  }
+  .guide-go {
+      align-self: flex-start;
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.3rem 0.85rem;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease),
+                  border-color 0.25s var(--ease);
+  }
+  .guide-go:hover {
+      background: var(--accent-green);
+      color: #fff;
+      border-color: var(--accent-green);
+  }
+
+  /* 内容文档：与计科社聚合页同一套样式 */
+  .content-block {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 1.5rem 1.6rem;
+      margin: 1.5rem 0;
+  }
+  .block-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.8rem;
+      margin-bottom: 0.9rem;
+  }
+  .block-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      position: relative;
+      padding-left: 0.8rem;
+  }
+  .block-title::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 70%;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--accent-green), #2f5f3c);
+  }
+  .block-all {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .block-all:hover {
+      color: var(--primary-dark);
+      transform: translateX(2px);
+  }
+  .item-list { list-style: none; margin: 0; padding: 0; }
+  .item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid rgba(22, 50, 74, .06);
+      position: relative;
+  }
+  .item:last-child { border-bottom: none; }
+  .item-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s var(--ease);
+      padding-right: 3rem;
+  }
+  .item-title:hover { color: var(--primary); }
+  .item-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+  }
+  .pin-badge {
+      position: absolute;
+      top: 0.6rem;
+      right: 0;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      background: rgba(176, 141, 79, .15);
+      color: var(--gold-text);
+      letter-spacing: 0.05em;
+  }
+  .empty-tip {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 0.5rem 0;
+  }
+
+  @media (max-width: 768px) {
+      .mc-hero { min-height: 320px; padding: 2.4rem 1.2rem 4rem; }
+      .content-block { padding: 1.2rem 1.1rem; }
+  }
+  @media (max-width: 480px) {
+      .guide-grid { grid-template-columns: 1fr; }
+      .block-head { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  }
+</style>

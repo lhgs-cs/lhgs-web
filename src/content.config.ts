@@ -34,4 +34,19 @@ const resources = defineCollection({
   }),
 });
 
-export const collections = { tutorials, resources };
+// Minecraft社 内容文档：src/content/mc-docs/*.md
+// 与教程集合同一套字段，目前为空（页面显示「暂无内容文档」）
+const mcDocs = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/mc-docs' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    publishDate: z.coerce.date(),
+    tags: z.array(z.string()).default([]),
+    author: z.string().optional(),
+    draft: z.boolean().default(false),
+    pinned: z.boolean().default(false),
+  }),
+});
+
+export const collections = { tutorials, resources, mcDocs };

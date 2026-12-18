@@ -14,7 +14,7 @@ const tutorials = (await getCollection('tutorials', ({ data }) => !data.draft))
 const tags = [...new Set(tutorials.flatMap((t) => t.data.tags))].sort();
 ---
 <Base
-  title="社内自创内容 | 计科资源中心"
+  title="社内自创内容 | 计科社"
   description="计算机科学社成员编写的教程、笔记与经验总结。"
   canonical="https://lianhegongshe.cn/content/cs/tutorials/"
 >
