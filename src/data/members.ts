@@ -40,7 +40,7 @@ export const members: Member[] = [
     name: '光明与尘埃',
     avatar: '/images/members/gmyca.jpeg',
     bio: '计算机科学社社长、官网搭建与维护者',
-    subgroups: [{ id: 'cs', role: '社长' }, { id: 'langsong', role: '社员' }],
+    subgroups: [{ id: 'cs', role: '社长' }, { id: 'langsong', role: '社员' }, { id: 'mc', role: '社员' }],
   },
   {
     name: 'C0',
