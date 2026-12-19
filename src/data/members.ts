@@ -34,7 +34,7 @@ export const members: Member[] = [
     name: '向死而生',
     avatar: '/images/members/xses.jpeg',
     bio: '公社常务委员会委员长、朗诵社社长、宣传委员会委员长',
-    subgroups: [{ id: 'langsong', role: '社长' }],
+    subgroups: [{ id: 'langsong', role: '社长' }, { id: 'mc', role: '社员' }],
   },
   {
     name: '光明与尘埃',
