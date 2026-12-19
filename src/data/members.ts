@@ -28,7 +28,7 @@ export const members: Member[] = [
     name: '老魏',
     avatar: '/images/members/wei.jpeg',
     bio: '公社社长、硬算社社长',
-    subgroups: [{ id: 'yingsuan', role: '社长' }, { id: 'cs', role: '社员' }],
+    subgroups: [{ id: 'cs', role: '社员' }, { id: 'yingsuan', role: '社长' }, { id: 'mc', role: '社员' }],
   },
   {
     name: '向死而生',
